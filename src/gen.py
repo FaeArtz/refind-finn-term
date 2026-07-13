@@ -7,7 +7,7 @@ import os
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ======================================================================
-#  CONFIG — edit this block, then run  python src/gen.py
+#  CONFIG: edit this block, then run  python src/gen.py
 # ======================================================================
 W, H = 2560, 1440               # your display's native resolution
                                 # (keep theme.conf's `resolution` line in sync)
@@ -17,7 +17,7 @@ FONT_BOLD = "/usr/share/fonts/TTF/JetBrainsMonoNerdFont-Bold.ttf"
 
 HOSTNAME = "faearch"            # shown pink in the top-left header
 
-# fake boot log: (name, value, status) — put your own hardware here
+# fake boot log: (name, value, status), put your own hardware here
 BOOT_ROWS = [
     ("cpu    ", "AMD RYZEN 7 9850X3D ", "[ ONLINE ]"),
     ("gpu    ", "RADEON RX 9070 XT ", "[ ONLINE ]"),
@@ -36,7 +36,7 @@ PINK_HI = (255, 158, 210)   # helles Pink
 # ======================================================================
 
 def scanlines(img, period=4, strength=70):
-    """Dunkelt jede period-te Zeile ab — CRT-Look."""
+    """Dunkelt jede period-te Zeile ab (CRT-Look)."""
     px = img.load()
     for y in range(0, img.height, period):
         for x in range(img.width):

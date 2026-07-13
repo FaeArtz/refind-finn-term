@@ -10,7 +10,7 @@ if [[ -z "$REFIND" ]]; then
     done
 fi
 if [[ -z "$REFIND" || ! -f "$REFIND/refind.conf" ]]; then
-    echo "could not find rEFInd — pass its directory, e.g.:  sudo ./install.sh /boot/EFI/refind" >&2
+    echo "could not find rEFInd, pass its directory: sudo ./install.sh /boot/EFI/refind" >&2
     exit 1
 fi
 
@@ -30,5 +30,5 @@ else
 fi
 
 echo "installed to $DST"
-echo "note: theme.conf sets 'resolution 2560 1440' — adjust it (and regenerate"
+echo "note: theme.conf sets 'resolution 2560 1440', adjust it (and regenerate"
 echo "the background, see README) if your display is different."

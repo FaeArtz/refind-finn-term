@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Re-colors the icons from awanwar/rEFInd-fallout (green -> purple/pink).
-# The repo already ships recolored icons — you only need this for a different hue.
+# The repo already ships recolored icons, you only need this for a different hue.
 # Usage: ./recolor-icons.sh <path-to-fallout-icons-dir>
 set -euo pipefail
 
