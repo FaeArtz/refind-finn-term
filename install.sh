@@ -30,5 +30,5 @@ else
 fi
 
 echo "installed to $DST"
-echo "note: theme.conf sets 'resolution 2560 1440', adjust it (and regenerate"
-echo "the background, see README) if your display is different."
+echo "note: the assets are resolution-aware; regenerate for other displays with"
+echo "'python src/gen.py <width> <height>' (or 'make gen W=... H=...'), see README."

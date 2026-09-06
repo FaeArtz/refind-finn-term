@@ -22,21 +22,30 @@ The script copies the theme to `themes/finn-term/` inside your rEFInd directory
 (auto-detected, pass the path as an argument if yours lives somewhere unusual)
 and adds an `include themes/finn-term/theme.conf` line to `refind.conf`.
 
-The images are made for 2560x1440. If your display has a different resolution,
-don't let rEFInd scale them, the scanlines get ugly. Better regenerate:
+The images are designed for 2560x1440, but the generator scales everything
+proportionally to any display. Don't let rEFInd scale the background, the
+scanlines get ugly; regenerate instead (see below).
 
 ## Make it yours
 
 Everything visual comes out of `src/gen.py`. Edit the config block at the top
-(resolution, hostname, the boot log lines) and run:
+(hostname, the boot log lines, colors, font paths) and run:
 
 ```
-python src/gen.py        # needs python-pillow and JetBrains Mono Nerd Font
-python src/preview.py    # optional: rebuild PREVIEW.png
+python src/gen.py               # defaults to 2560x1440
+python src/gen.py 1920 1080     # any resolution, everything scales
+python src/preview.py           # optional: rebuild PREVIEW.png
 ```
 
-Then re-run `install.sh`. Keep the `resolution` line in `theme.conf` in sync
-with what you set in the script.
+The script also keeps the `resolution`, icon sizes and `font` lines of
+`theme.conf` in sync, so nothing else needs editing. Then re-run `install.sh`.
+
+Or use the Makefile:
+
+```
+make all            # generate + preview at 2560x1440
+make gen W=1920 H=1080
+```
 
 If you want the icons in a different color, `src/recolor-icons.sh` re-tints
 the originals with ImageMagick.
