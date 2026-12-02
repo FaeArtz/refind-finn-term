@@ -36,8 +36,13 @@ BOOT_ROWS = [
     ("gpu    ", "RADEON RX 9070 XT ", "[ ONLINE ]"),
     ("memory ", "32768M DDR5 @ 5600MT/S ", "[ OK ]"),
     ("disk   ", "SAMSUNG 990 PRO 2TB ", "[ MOUNTED ]"),
-    ("windows", "", "[ NOT FOUND ] :3"),
 ]
+
+# the last line of the boot log comes in two flavours. background.png gets
+# the first one, background-windows.png the second (for dual booters,
+# install with  sudo ./install.sh --windows)
+WINDOWS_GONE = ("windows", "", "[ NOT FOUND ] :3")
+WINDOWS_BACK = ("windows", "TINY11 (LOL ONLY) ", "[ TOLERATED ] :/")
 
 # Palette
 BG      = (7, 4, 15)        # tiefschwarz mit Lila-Stich
@@ -103,7 +108,7 @@ def scanlines(img, period=4, strength=70):
 
 
 # ---------------------------------------------------------------- background
-def make_background():
+def make_background(rows, name="background.png"):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
 
@@ -134,17 +139,17 @@ def make_background():
     y += lh
 
     dots_end_px = S(1050)  # rechte Kante der Punktreihe
-    for name, val, status in BOOT_ROWS:
+    for label, val, status in rows:
         td.text((x0, y), "> ", font=f, fill=PINK)
         x = x0 + td.textlength("> ", font=f)
-        td.text((x, y), name + " :: ", font=f, fill=DIM)
-        x += td.textlength(name + " :: ", font=f)
+        td.text((x, y), label + " :: ", font=f, fill=DIM)
+        x += td.textlength(label + " :: ", font=f)
         td.text((x, y), val, font=f, fill=PURPLE)
         x += td.textlength(val, font=f)
         ndots = max(2, int((dots_end_px - x) // td.textlength(".", font=f)))
         td.text((x, y), "." * ndots + " ", font=f, fill=PURPLE_D)
         x += td.textlength("." * ndots + " ", font=f)
-        td.text((x, y), status, font=f, fill=PINK if "NOT FOUND" in status or "ONLINE" in status else PURPLE)
+        td.text((x, y), status, font=f, fill=PINK if any(k in status for k in ("NOT FOUND", "ONLINE", "TOLERATED")) else PURPLE)
         y += lh
 
     y += int(lh * 0.6)
@@ -173,8 +178,8 @@ def make_background():
     vig = vig.filter(ImageFilter.GaussianBlur(S(250)))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, vig)
 
-    img.save(os.path.join(OUT, "background.png"))
-    print("background.png ok")
+    img.save(os.path.join(OUT, name))
+    print(name, "ok")
 
 
 # ---------------------------------------------------------------- selection
@@ -269,7 +274,8 @@ def main():
     print(f"finn-term @ {W}x{H} (scale {SCALE:.3f}, font {FONT_PATH})")
     os.makedirs(os.path.join(OUT, "fonts"), exist_ok=True)
 
-    make_background()
+    make_background(BOOT_ROWS + [WINDOWS_GONE])
+    make_background(BOOT_ROWS + [WINDOWS_BACK], "background-windows.png")
     make_selection(S(288), S(10), "selection_big.png", lw=S(4))
     make_selection(S(128), S(6), "selection_small.png", lw=S(3))
     font_name = make_font(S(30))

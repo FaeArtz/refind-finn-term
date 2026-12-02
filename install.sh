@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
 # Installs finn-term into an existing rEFInd installation.
-# Usage: sudo ./install.sh [path-to-refind-dir]
+# Usage: sudo ./install.sh [--windows] [path-to-refind-dir]
+#   --windows  use the boot log variant where windows is still around
 set -euo pipefail
 
-REFIND="${1:-}"
+BG="background.png"
+REFIND=""
+for arg in "$@"; do
+    case "$arg" in
+        --windows) BG="background-windows.png" ;;
+        *) REFIND="$arg" ;;
+    esac
+done
 if [[ -z "$REFIND" ]]; then
     for c in /boot/EFI/refind /boot/efi/EFI/refind /efi/EFI/refind; do
         if [[ -f "$c/refind.conf" ]]; then REFIND="$c"; break; fi
@@ -19,7 +27,8 @@ DST="$REFIND/themes/finn-term"
 
 mkdir -p "$DST"
 cp -r "$SRC/icons" "$SRC/fonts" "$DST/"
-cp "$SRC/background.png" "$SRC/selection_big.png" "$SRC/selection_small.png" \
+cp "$SRC/$BG" "$DST/background.png"
+cp "$SRC/selection_big.png" "$SRC/selection_small.png" \
    "$SRC/theme.conf" "$SRC/LICENSE-fallout-icons" "$DST/"
 
 if grep -q "themes/finn-term/theme.conf" "$REFIND/refind.conf"; then

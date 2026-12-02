@@ -21,6 +21,6 @@ all: gen preview
 
 ## remove generated assets (regenerate with `make gen` or `git checkout`)
 clean:
-	rm -f background.png selection_big.png selection_small.png PREVIEW.png
+	rm -f background.png background-windows.png selection_big.png selection_small.png PREVIEW.png
 	rm -f fonts/jetbrains-mono-*.png
 	@echo "removed generated assets; run 'make gen' to recreate them"
