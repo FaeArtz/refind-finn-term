@@ -29,7 +29,7 @@ mkdir -p "$DST"
 cp -r "$SRC/icons" "$SRC/fonts" "$DST/"
 cp "$SRC/$BG" "$DST/background.png"
 cp "$SRC/selection_big.png" "$SRC/selection_small.png" \
-   "$SRC/theme.conf" "$SRC/LICENSE-fallout-icons" "$DST/"
+   "$SRC/theme.conf" "$SRC/LICENSE-fallout-icons" "$SRC/LICENSE-jetbrains-mono" "$DST/"
 
 if grep -q "themes/finn-term/theme.conf" "$REFIND/refind.conf"; then
     echo "refind.conf already includes the theme"
