@@ -245,7 +245,9 @@ def update_conf(big_size, small_size, font_name):
         else:
             text += f"\n{directive} {value}\n"
 
-    sub("resolution", f"{W} {H}")
+    # "max" instead of W x H: a fixed mode the firmware doesn't have makes
+    # rEFInd stop with "Error setting graphics mode" before the menu
+    sub("resolution", "max")
     sub("big_icon_size", str(big_size))
     sub("small_icon_size", str(small_size))
     sub("font", f"themes/finn-term/fonts/{font_name}")

@@ -51,8 +51,9 @@ python src/gen.py 1920 1080     # any resolution, everything scales
 python src/preview.py           # optional: rebuild PREVIEW.png
 ```
 
-The script also keeps the `resolution`, icon sizes and `font` lines of
-`theme.conf` in sync, so nothing else needs editing. Then re-run `install.sh`.
+The script also keeps the icon sizes and the `font` line of `theme.conf` in
+sync, so nothing else needs editing. The resolution is set to `max`, so the
+firmware picks what your screen can do. Then re-run `install.sh`.
 
 Or use the Makefile:
 
