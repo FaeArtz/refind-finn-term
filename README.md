@@ -13,11 +13,31 @@ there, see below.
 
 ## Install
 
+Any distro, straight from the repo:
+
 ```
 git clone https://github.com/FaeArtz/refind-finn-term
 cd refind-finn-term
 sudo ./install.sh
 ```
+
+Debian, Ubuntu, Mint, Pop!_OS: grab the `.deb` from the
+[latest release](https://github.com/FaeArtz/refind-finn-term/releases/latest), then
+
+```
+sudo apt install ./refind-theme-finn-term_*_all.deb
+sudo /usr/share/refind/themes/finn-term/install.sh
+```
+
+Fedora, openSUSE: grab the `.rpm` from the same page, then
+
+```
+sudo dnf install ./refind-theme-finn-term-*.noarch.rpm    # openSUSE: sudo zypper install ./...
+sudo /usr/share/refind/themes/finn-term/install.sh
+```
+
+The packages only put the theme into `/usr/share/refind/themes/finn-term`, your
+ESP is not touched until you run `install.sh`. After an update, run it again.
 
 The script copies the theme to `themes/finn-term/` inside your rEFInd directory
 (auto-detected, pass the path as an argument if yours lives somewhere unusual)
