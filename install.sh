@@ -9,6 +9,7 @@ REFIND=""
 for arg in "$@"; do
     case "$arg" in
         --windows) BG="background-windows.png" ;;
+        -*) echo "unknown option '$arg' (only --windows exists)" >&2; exit 1 ;;
         *) REFIND="$arg" ;;
     esac
 done
@@ -31,11 +32,18 @@ cp "$SRC/$BG" "$DST/background.png"
 cp "$SRC/selection_big.png" "$SRC/selection_small.png" \
    "$SRC/theme.conf" "$SRC/LICENSE-fallout-icons" "$SRC/LICENSE-jetbrains-mono" "$DST/"
 
-if grep -q "themes/finn-term/theme.conf" "$REFIND/refind.conf"; then
+CONF="$REFIND/refind.conf"
+# only one theme can be active: comment out other theme includes (going back is
+# just removing the '#'), then make sure ours is there and not commented out
+sed -i -E '/themes\/finn-term\//! s|^(\s*include\s+themes/)|# \1|' "$CONF"
+if grep -qE '^\s*include\s+themes/finn-term/theme.conf' "$CONF"; then
     echo "refind.conf already includes the theme"
+elif grep -qE '^\s*#\s*include\s+themes/finn-term/theme.conf' "$CONF"; then
+    sed -i -E 's|^\s*#\s*(include\s+themes/finn-term/theme.conf)|\1|' "$CONF"
+    echo "re-enabled 'include themes/finn-term/theme.conf' in $CONF"
 else
-    printf '\ninclude themes/finn-term/theme.conf\n' >> "$REFIND/refind.conf"
-    echo "added 'include themes/finn-term/theme.conf' to $REFIND/refind.conf"
+    printf '\ninclude themes/finn-term/theme.conf\n' >> "$CONF"
+    echo "added 'include themes/finn-term/theme.conf' to $CONF"
 fi
 
 echo "installed to $DST"

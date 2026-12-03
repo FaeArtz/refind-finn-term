@@ -33,6 +33,8 @@ HINT='finn-term is in /usr/share/refind/themes/finn-term. To copy it to your ESP
 # 2. .deb: the staging tree plus a DEBIAN folder with control + postinst
 deb=$WORK/deb
 cp -a "$stage" "$deb"
+# Debian wants the license as usr/share/doc/<package>/copyright
+cp "$ROOT/LICENSE" "$deb/usr/share/doc/$NAME/copyright"
 mkdir -p "$deb/DEBIAN"
 cat > "$deb/DEBIAN/control" <<CTRL
 Package: $NAME
@@ -50,7 +52,8 @@ Description: $SUMMARY
 CTRL
 printf '#!/bin/sh\nset -e\necho "%s"\n' "$HINT" > "$deb/DEBIAN/postinst"
 chmod 755 "$deb/DEBIAN/postinst"
-dpkg-deb --root-owner-group --build "$deb" "$OUT/${NAME}_${VERSION}_all.deb"
+# xz instead of the zstd default of newer dpkg, so Debian 11 and other older dpkg can read it
+dpkg-deb -Zxz --root-owner-group --build "$deb" "$OUT/${NAME}_${VERSION}_all.deb"
 
 # 3. .rpm: a small spec that copies the staging tree
 top=$WORK/rpm
