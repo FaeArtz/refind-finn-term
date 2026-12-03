@@ -39,5 +39,5 @@ else
 fi
 
 echo "installed to $DST"
-echo "note: the assets are resolution-aware; regenerate for other displays with"
-echo "'python src/gen.py <width> <height>' (or 'make gen W=... H=...'), see README."
+echo "note: the images are made for 2560x1440. for other screens, regenerate them from a"
+echo "clone of https://github.com/FaeArtz/refind-finn-term (python src/gen.py <width> <height>, see README)."
